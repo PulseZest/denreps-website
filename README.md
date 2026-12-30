@@ -30,7 +30,6 @@ Colours and fonts are in `src/app/globals.css` and `src/app/layout.tsx`.
 - [ ] `links`: TestFlight or store links. The buttons appear by themselves
 - [ ] Screens in `public/screens` replaced with captures of the real app
 
-## Cloudflare Pages
+## Cloudflare Workers
 
-Build command `npm run build`, output directory `out`.
-# denreps-website
+Build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` says what to publish.
