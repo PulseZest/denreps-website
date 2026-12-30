@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-night: #0a0b0f;
+  --color-panel: #12141b;
+  --color-line: #2c313d;
+  --color-chalk: #f4f5f7;
+  --color-soft: #b4bac6;
+  --color-lime: #c8ff2e;
+  --color-cyan: #22d3ee;
+  --color-amber: #f59e0b;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    background: var(--color-night);
+    color: var(--color-chalk);
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+  .on-colour :focus-visible {
+    outline-color: var(--color-night);
+  }
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility wrap {
+  width: min(100% - 40px, 1200px);
+  margin-inline: auto;
+}
+
+@utility title {
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  line-height: 1.03;
+}
+
+/* "Build your day": the total is counted by CSS, so it works without JavaScript. */
+.day {
+  counter-reset: reps plates;
+}
+.day label:has(input:checked) {
+  counter-increment: reps var(--reps, 0) plates var(--plates, 0);
+}
+.day .total-reps::after {
+  content: counter(reps);
+}
+.day .total-plates::after {
+  content: counter(plates);
+}
+
+/* Legal and help pages */
+.prose-page h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-top: 2.75rem;
+}
+.prose-page :is(p, ul, ol) {
+  margin-top: 0.9rem;
+  color: #d5d9e0;
+  line-height: 1.7;
+}
+.prose-page ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-page ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+.prose-page li + li {
+  margin-top: 0.45rem;
+}
+.prose-page strong {
+  color: var(--color-chalk);
+}
+.prose-page a {
+  color: var(--color-lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Motion. CSS only, and off for people who ask their phone for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Once, when the page opens. --i is the turn: 0, 1, 2... */
+  .enter {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 90ms) backwards;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+
+  /* While scrolling into view. A browser without support shows everything at once. */
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .step-up,
+    .drift {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry calc(200px + var(--i, 0) * 60px);
+    }
+    /* The level blocks grow out of the floor, one after the other. */
+    .step-up {
+      animation-name: step-up;
+    }
+    @keyframes step-up {
+      from {
+        opacity: 0;
+        translate: 0 90px;
+      }
+    }
+    /* Moves a little slower than the page. */
+    .drift {
+      animation-name: drift;
+      animation-fill-mode: both;
+      animation-range: cover;
+    }
+    @keyframes drift {
+      from {
+        translate: 0 50px;
+      }
+      to {
+        translate: 0 -50px;
+      }
+    }
+  }
+
+  /* Answers open smoothly. */
+  @supports (interpolate-size: allow-keywords) {
+    details[name="questions"] {
+      interpolate-size: allow-keywords;
+    }
+    details[name="questions"]::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.25s ease,
+        content-visibility 0.25s allow-discrete;
+    }
+    details[name="questions"][open]::details-content {
+      height: auto;
+    }
+  }
+
+  .bob {
+    animation: bob 5s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
