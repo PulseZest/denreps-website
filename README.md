@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DenReps website
 
-## Getting Started
+Next.js (App Router, TypeScript, Tailwind), exported as plain HTML for Cloudflare.
 
-First, run the development server:
+    npm install
+    npm run dev      # http://localhost:3000
+    npm run build    # finished site in /out
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| Page | File |
+|---|---|
+| Home | `src/app/page.tsx` |
+| Privacy policy | `src/app/privacy/page.tsx` |
+| Support | `src/app/support/page.tsx` |
+| Terms of use | `src/app/terms/page.tsx` |
+| Community guidelines | `src/app/community-guidelines/page.tsx` |
+| Child safety standards | `src/app/child-safety/page.tsx` |
+| Delete account | `src/app/delete-account/page.tsx` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Settings, links and game numbers: `src/lib/site.ts`.** Change them there, not in the pages.
+Colours and fonts are in `src/app/globals.css` and `src/app/layout.tsx`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before it goes live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [x] `supportEmail` and `operatorName` in `site.ts`
+- [x] `grievanceOfficer` in `site.ts`
+- [ ] `minimumAge`: 18 is a suggestion. It must match the stores and the check in the app
+- [ ] `url`: the domain you really bought
+- [ ] The app has Profile > Settings > Delete account, as the Delete account page says
+- [ ] Someone with legal knowledge has read the privacy policy, terms, guidelines and child safety page. They are drafts made from the API plan
+- [ ] `links`: TestFlight or store links. The buttons appear by themselves
+- [ ] Screens in `public/screens` replaced with captures of the real app
 
-## Learn More
+## Cloudflare Pages
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Build command `npm run build`, output directory `out`.
+# denreps-website
