@@ -15,7 +15,7 @@ export default function DeleteAccount() {
       <ol>
         <li>Open Profile, then Settings.</li>
         <li>Choose Delete account.</li>
-        <li>Confirm that it is you.</li>
+        <li>Enter the code we send to your phone.</li>
       </ol>
       <p>If you are the only Admin of a Den, first make someone else Admin or delete the Den.</p>
 
@@ -27,10 +27,14 @@ export default function DeleteAccount() {
 
       <h2>What is deleted, and when</h2>
       <p>
-        Your account is scheduled for deletion at once and erased {rules.deleteAfterDays} days later. That covers your
-        profile, phone number, photos, videos, posts, Reps, Plates and streak.
+        Your account closes at once: you are logged out, and nobody can see your profile or posts.{" "}
+        {rules.deleteAfterDays} days later we erase your profile, phone number, photos, videos, posts, comments, messages,
+        Reps, Plates and streak. Other players&apos; challenge history keeps the result with &apos;Deleted user&apos; in
+        place of your name.
       </p>
-      <p>Changed your mind? Write to us within those {rules.deleteAfterDays} days.</p>
+      <p>
+        Changed your mind? Log in again within those {rules.deleteAfterDays} days and tap Keep my account.
+      </p>
 
       <h2>What we may keep</h2>
       <p>

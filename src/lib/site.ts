@@ -23,7 +23,7 @@ export const site: Site = {
   /** Full name. India's IT Rules ask apps with user content to publish it. */
   grievanceOfficer: "Rishab Chauhan",
   minimumAge: 18,
-  legalUpdated: "30 December 2026",
+  legalUpdated: "31 December 2026",
   /** Paste a link here and its button appears in the header, hero and last section. */
   links: { appStore: null, playStore: null, beta: null },
 };

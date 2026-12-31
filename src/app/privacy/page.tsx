@@ -58,6 +58,9 @@ export default function Privacy() {
         <li>To run the game: scores, levels, rankings and challenges.</li>
         <li>To show your posts and messages to the people you share them with.</li>
         <li>To send notifications, which you can turn off in your phone&apos;s settings.</li>
+        <li>
+          To check photos, videos and public texts for nudity, violence and abuse before others see them.
+        </li>
         <li>To handle reports, stop cheating and fix problems.</li>
       </ul>
       <p>We do not sell your data, and we do not show ads.</p>
@@ -74,8 +77,8 @@ export default function Privacy() {
           public too, except those you set to private yourself.
         </li>
         <li>
-          <strong>Chats</strong> are for you and the other person. They are not end-to-end encrypted. We look at a message
-          only to handle a report or when the law requires it.
+          <strong>Chats</strong> are for you and the other person. They are not end-to-end encrypted. Photos in chats
+          are checked automatically. We read a message only to handle a report or when the law requires it.
         </li>
         <li>
           <strong>Your phone number</strong> is never shown to other players. Your privacy settings decide who sees your
@@ -88,6 +91,10 @@ export default function Privacy() {
         <li>Google Firebase: login codes and notifications.</li>
         <li>Cloudflare: storage of photos and videos.</li>
         <li>Railway: servers and database.</li>
+        <li>
+          OpenAI: automatic check of photos and of single pictures taken from videos. We send the picture without your
+          name, number or location.
+        </li>
         <li>OpenStreetMap: the map pictures. It receives your IP address and the part of the map you look at.</li>
       </ul>
       <p>
@@ -98,7 +105,8 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>
         As long as you have an account. After you <Link href="/delete-account/">delete your account</Link>, we erase it
-        within {rules.deleteAfterDays} days, except what the law makes us keep.
+        within {rules.deleteAfterDays} days, except what the law makes us keep. If something was reported, we keep a copy
+        until the report is closed.
       </p>
 
       <h2>Your rights</h2>

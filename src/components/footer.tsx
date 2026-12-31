@@ -5,6 +5,7 @@ const links = [
   { label: "Support", href: "/support/" },
   { label: "Privacy policy", href: "/privacy/" },
   { label: "Terms of use", href: "/terms/" },
+  { label: "Community rules", href: "/rules/" },
   { label: "Community guidelines", href: "/community-guidelines/" },
   { label: "Child safety", href: "/child-safety/" },
   { label: "Delete account", href: "/delete-account/" },
